@@ -9,6 +9,7 @@ if (process.env.NODE_ENV !== 'production') {
 }
 
 import express from "express";
+import { Request, Response } from 'express';
 import { connection } from './mongodb/connection';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
@@ -38,6 +39,9 @@ app.use('/api/balances', balanceRouters);
 app.use('/api/chatbot', chatBotRouters)
 app.use('/api/notes', noteRouters);
 app.use('/api/user', userRouters);
+
+app.get("/", (_: Request, res: Response) => res.send("Express.js api is active"));
+app.get("/api", (_: Request, res: Response) => res.send("Express.js api routes is ready"));
 
 if (process.env.NODE_ENV !== 'production') {
     connection.then(() => {
